@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Timestamp Link Generator - Create Timestamped YouTube Links</title>
+    <meta name="description" content="Free online tool to generate timestamped YouTube links. Enter a YouTube URL and set hours, minutes, seconds to create a direct link to any moment in the video.">
+    <meta name="keywords" content="YouTube timestamp, timestamped link, YouTube URL generator, video timestamp, YouTube time link, start video at specific time">
+    <meta name="author" content="YouTube Timestamp Tool">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourwebsite.com/youtube-timestamp-generator">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourwebsite.com/youtube-timestamp-generator">
+    <meta property="og:title" content="YouTube Timestamp Link Generator - Create Timestamped YouTube Links">
+    <meta property="og:description" content="Free online tool to generate timestamped YouTube links. Enter a YouTube URL and set hours, minutes, seconds to create a direct link to any moment in the video.">
+    <meta property="og:image" content="https://yourwebsite.com/og-image.jpg">
+    <meta property="og:site_name" content="YouTube Timestamp Tool">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://yourwebsite.com/youtube-timestamp-generator">
+    <meta property="twitter:title" content="YouTube Timestamp Link Generator - Create Timestamped YouTube Links">
+    <meta property="twitter:description" content="Free online tool to generate timestamped YouTube links. Enter a YouTube URL and set hours, minutes, seconds to create a direct link to any moment in the video.">
+    <meta property="twitter:image" content="https://yourwebsite.com/twitter-image.jpg">
+    
+    <!-- Additional SEO tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="YouTube Timestamp">
+    
+    <link rel="icon" type="image/x-icon" href="./public/favicon.ico">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        input[type="url"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="url"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .time-inputs {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .time-input {
+            flex: 1;
+        }
+        
+        .time-input input {
+            text-align: center;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 20px 0;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .result a {
+            color: #667eea;
+            text-decoration: none;
+            word-break: break-all;
+            font-weight: bold;
+        }
+        
+        .result a:hover {
+            text-decoration: underline;
+        }
+        
+        .copy-btn {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            width: auto;
+        }
+        
+        .auto-generate {
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        .auto-generate label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .auto-generate input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+        
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 YouTube Timestamp Link Generator</h1>
+        
+        <div class="input-group">
+            <label for="youtubeUrl">YouTube URL:</label>
+            <input type="url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=..." />
+            <div id="urlError" class="error"></div>
+        </div>
+        
+        <div class="input-group">
+            <label>Timestamp:</label>
+            <div class="time-inputs">
+                <div class="time-input">
+                    <label for="hours">Hours</label>
+                    <input type="number" id="hours" min="0" max="99" value="0" />
+                </div>
+                <div class="time-input">
+                    <label for="minutes">Minutes</label>
+                    <input type="number" id="minutes" min="0" max="59" value="0" />
+                </div>
+                <div class="time-input">
+                    <label for="seconds">Seconds</label>
+                    <input type="number" id="seconds" min="0" max="59" value="0" />
+                </div>
+            </div>
+        </div>
+        
+        <button onclick="generateTimestampLink()">Generate Timestamp Link</button>
+        <div class="auto-generate">
+            <label>
+                <input type="checkbox" id="autoGenerate" checked> Auto-generate on input change
+            </label>
+        </div>
+        
+        <div id="result" class="result">
+            <p><strong>Your timestamped YouTube link:</strong></p>
+            <a id="timestampLink" href="#" target="_blank"></a>
+            <br>
+            <button class="copy-btn" onclick="copyToClipboard(this)">Copy Link</button>
+        </div>
+    </div>
+
+    <script>
+        function generateTimestampLink() {
+            const url = document.getElementById('youtubeUrl').value.trim();
+            const hours = parseInt(document.getElementById('hours').value) || 0;
+            const minutes = parseInt(document.getElementById('minutes').value) || 0;
+            const seconds = parseInt(document.getElementById('seconds').value) || 0;
+            
+            // Clear previous errors
+            document.getElementById('urlError').textContent = '';
+            
+            // Hide result if no URL
+            if (!url) {
+                document.getElementById('result').classList.remove('show');
+                return;
+            }
+            
+            // Check if it's a valid YouTube URL
+            const youtubeRegex = /^(https?:\/\/)?(www\.)?(youtube\.com\/watch\?v=|youtu\.be\/)/;
+            if (!youtubeRegex.test(url)) {
+                document.getElementById('urlError').textContent = 'Please enter a valid YouTube URL';
+                document.getElementById('result').classList.remove('show');
+                return;
+            }
+            
+            // Calculate total seconds
+            const totalSeconds = (hours * 3600) + (minutes * 60) + seconds;
+            
+            // Generate timestamped URL (even if totalSeconds is 0, show original URL)
+            let timestampedUrl;
+            if (totalSeconds === 0) {
+                // Just show original URL without timestamp
+                timestampedUrl = url;
+            } else {
+                if (url.includes('?')) {
+                    // URL already has parameters
+                    if (url.includes('&t=') || url.includes('&start=')) {
+                        // Remove existing timestamp parameters
+                        timestampedUrl = url.replace(/[&?]t=\d+[smh]*/g, '').replace(/[&?]start=\d+/g, '');
+                    } else {
+                        timestampedUrl = url;
+                    }
+                    timestampedUrl += `&t=${totalSeconds}s`;
+                } else {
+                    timestampedUrl = url + `?t=${totalSeconds}s`;
+                }
+            }
+            
+            // Display result
+            const resultDiv = document.getElementById('result');
+            const linkElement = document.getElementById('timestampLink');
+            
+            linkElement.href = timestampedUrl;
+            linkElement.textContent = timestampedUrl;
+            
+            resultDiv.classList.add('show');
+        }
+        
+        function setupAutoGenerate() {
+            const inputs = ['youtubeUrl', 'hours', 'minutes', 'seconds'];
+            
+            inputs.forEach(inputId => {
+                const element = document.getElementById(inputId);
+                element.addEventListener('input', function() {
+                    if (document.getElementById('autoGenerate').checked) {
+                        generateTimestampLink();
+                    }
+                });
+            });
+            
+            // Also listen for checkbox changes
+            document.getElementById('autoGenerate').addEventListener('change', function() {
+                if (this.checked) {
+                    generateTimestampLink();
+                }
+            });
+        }
+        
+        function copyToClipboard(btn) {
+            const link = document.getElementById('timestampLink').textContent;
+            navigator.clipboard.writeText(link).then(() => {
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = '#20c997';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#28a745';
+                }, 2000);
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = link;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = '#20c997';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#28a745';
+                }, 2000);
+            });
+        }
+        
+        // Allow Enter key to generate link
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateTimestampLink();
+            }
+        });
+        
+        // Initialize auto-generate functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            setupAutoGenerate();
+        });
+        
+        // Auto-focus URL input
+        document.getElementById('youtubeUrl').focus();
+    </script>
+</body>
+</html>
+
